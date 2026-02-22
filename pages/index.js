@@ -148,15 +148,43 @@ export default function Portfolio() {
         .nav-link::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--rust);transition:width 0.3s}
         .nav-link:hover::after{width:100%}
         .tl-axis{position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,transparent,var(--border-strong) 8%,var(--border-strong) 92%,transparent);transform:translateX(-50%)}
+        .scroll-hint-mobile{display:flex}
+        
+        @media(max-width:1024px){
+          section{padding:5rem 2.5rem!important}
+        }
+        
         @media(max-width:768px){
-          nav{padding:1rem 1.5rem!important}
+          nav{padding:0.8rem 1.2rem!important}
+          .nav-logo{font-size:0.85rem!important}
           .nav-links-wrap{display:none!important}
-          .tl-left{display:none!important}
-          section{padding-left:1.5rem!important;padding-right:1.5rem!important}
-          .about-grid,.skills-grid{grid-template-columns:1fr!important}
-          .tl-item{grid-template-columns:0 48px 1fr!important}
-          footer{flex-direction:column!important;text-align:center!important}
-          .footer-right{text-align:center!important}
+          #home{padding:5rem 1.5rem 3rem!important;min-height:85vh!important}
+          #home .hero-svg{display:none!important}
+          .scroll-hint-mobile{display:none!important}
+          section{padding:4rem 1.5rem!important}
+          .about-grid,.skills-grid{grid-template-columns:1fr!important;gap:2.5rem!important}
+          .tl-axis{left:24px!important;transform:none!important}
+          .tl-item{grid-template-columns:48px 1fr!important;margin-bottom:2rem!important}
+          .tl-item>div:first-child{display:none!important}
+          .tl-card{margin:0!important}
+          .proj-grid{grid-template-columns:1fr!important;gap:1rem!important}
+          .paper{grid-template-columns:1fr!important}
+          .paper-badge{writing-mode:horizontal-tb!important;transform:none!important;padding:0.8rem!important}
+          footer{flex-direction:column!important;text-align:center!important;padding:2.5rem 1.5rem!important}
+          .footer-left,.footer-right{text-align:center!important}
+        }
+        
+        @media(max-width:480px){
+          nav{padding:0.7rem 1rem!important}
+          .nav-logo{font-size:0.75rem!important}
+          #home{padding:4rem 1rem 2rem!important}
+          section{padding:3rem 1rem!important}
+          .hero-title{font-size:2.5rem!important;line-height:1.05!important}
+          .hero-cn{font-size:1rem!important}
+          .hero-role{font-size:0.5rem!important;letter-spacing:0.12em!important}
+          button{padding:0.7rem 1.5rem!important;font-size:0.62rem!important}
+          h2{font-size:1.8rem!important}
+          .proj-grid{gap:0.8rem!important}
         }
       `}</style>
 
@@ -170,7 +198,7 @@ export default function Portfolio() {
         boxShadow: scrollY > 50 ? '0 2px 20px rgba(26,22,18,0.07)' : 'none',
         transition: 'all 0.4s'
       }}>
-        <div style={{ fontFamily: 'var(--font-display)', fontSize: '1rem', color: 'var(--rust)', letterSpacing: '0.05em' }}>杜蕙兰 · DHLan</div>
+        <div className="nav-logo" style={{ fontFamily: 'var(--font-display)', fontSize: '1rem', color: 'var(--rust)', letterSpacing: '0.05em' }}>杜蕙兰 · DHLan</div>
         <div className="nav-links-wrap" style={{ display: 'flex', gap: '2.5rem' }}>
           {['about', 'experience', 'projects', 'research', 'skills'].map(s => (
             <button key={s} className="nav-link" onClick={() => scrollTo(s)} style={{ color: 'var(--ink-3)' }}
@@ -183,7 +211,7 @@ export default function Portfolio() {
 
       {/* HERO */}
       <section id="home" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '8rem 4rem 4rem', position: 'relative', overflow: 'hidden' }}>
-        <div style={{ position: 'absolute', top: 0, right: 0, width: '45vw', height: '100vh', overflow: 'hidden', pointerEvents: 'none' }}>
+        <div className="hero-svg" style={{ position: 'absolute', top: 0, right: 0, width: '45vw', height: '100vh', overflow: 'hidden', pointerEvents: 'none' }}>
           <svg width="100%" height="100%" viewBox="0 0 600 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
             <defs><pattern id="dot" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#b85c2a" opacity="0.18"/></pattern></defs>
             <rect width="100%" height="100%" fill="url(#dot)"/>
@@ -194,14 +222,14 @@ export default function Portfolio() {
           </svg>
         </div>
         <div style={{ position: 'relative', zIndex: 1, maxWidth: '680px' }}>
-          <div className="ht1" style={{ fontSize: '0.6rem', letterSpacing: '0.28em', color: 'var(--rust)', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', marginBottom: '1.2rem' }}>Urban Planner / Project Coordinator / Researcher</div>
-          <div className="ht2" style={{ fontSize: 'clamp(3.5rem,8vw,7rem)', fontFamily: 'var(--font-display)', fontWeight: 700, lineHeight: 0.95, letterSpacing: '-0.02em', marginBottom: '0.6rem' }}>
+          <div className="ht1 hero-role" style={{ fontSize: '0.6rem', letterSpacing: '0.28em', color: 'var(--rust)', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', marginBottom: '1.2rem' }}>Urban Planner / Project Coordinator / Researcher</div>
+          <div className="ht2 hero-title" style={{ fontSize: 'clamp(2.8rem,8vw,7rem)', fontFamily: 'var(--font-display)', fontWeight: 700, lineHeight: 0.95, letterSpacing: '-0.02em', marginBottom: '0.6rem' }}>
             DO THI<br /><em style={{ color: 'var(--rust)' }}>HUONG LAN</em>
           </div>
-          <div className="ht2" style={{ fontSize: 'clamp(1rem,2.5vw,1.6rem)', fontFamily: "'Noto Serif SC', serif", color: 'var(--rust)', letterSpacing: '0.25em', marginTop: '0.6rem', marginBottom: '1rem' }}>杜蕙兰</div>
+          <div className="ht2 hero-cn" style={{ fontSize: 'clamp(0.9rem,2.5vw,1.6rem)', fontFamily: "'Noto Serif SC', serif", color: 'var(--rust)', letterSpacing: '0.25em', marginTop: '0.6rem', marginBottom: '1rem' }}>杜蕙兰</div>
           <div className="ht3" style={{ width: '60px', height: '2px', background: 'var(--rust)', marginBottom: '1.2rem' }} />
-          <div className="ht3" style={{ fontSize: '0.72rem', letterSpacing: '0.2em', color: 'var(--ink-3)', fontFamily: 'var(--font-mono)', marginBottom: '1.6rem', textTransform: 'uppercase' }}>Smart Cities · International Joint Ventures · Trilingual Interpreter</div>
-          <div className="ht4" style={{ maxWidth: '520px', fontSize: '0.95rem', color: 'var(--ink-2)', lineHeight: 1.85, marginBottom: '2.5rem', fontWeight: 300 }}>
+          <div className="ht3" style={{ fontSize: 'clamp(0.58rem,1.8vw,0.72rem)', letterSpacing: '0.15em', color: 'var(--ink-3)', fontFamily: 'var(--font-mono)', marginBottom: '1.6rem', textTransform: 'uppercase' }}>Smart Cities · International Joint Ventures · Trilingual</div>
+          <div className="ht4" style={{ maxWidth: '520px', fontSize: 'clamp(0.85rem,2vw,0.95rem)', color: 'var(--ink-2)', lineHeight: 1.85, marginBottom: '2.5rem', fontWeight: 300 }}>
             Final-year student combining urban planning expertise with cross-cultural fluency across Vietnamese, Chinese, and English — driving seamless international project coordination from concept to compliance.
           </div>
           <div className="ht5" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
@@ -215,7 +243,7 @@ export default function Portfolio() {
             >Skills & Languages</button>
           </div>
         </div>
-        <div style={{ position: 'absolute', bottom: '2.5rem', left: '4rem', display: 'flex', alignItems: 'center', gap: '0.8rem', animation: 'float 2.8s ease-in-out infinite' }}>
+        <div className="scroll-hint-mobile" style={{ position: 'absolute', bottom: '2.5rem', left: '4rem', display: 'flex', alignItems: 'center', gap: '0.8rem', animation: 'float 2.8s ease-in-out infinite' }}>
           <div style={{ width: '36px', height: '1px', background: 'var(--rust)', opacity: 0.5 }} />
           <div style={{ fontSize: '0.58rem', letterSpacing: '0.2em', color: 'var(--ink-4)', fontFamily: 'var(--font-mono)' }}>SCROLL TO EXPLORE</div>
         </div>
@@ -276,7 +304,7 @@ export default function Portfolio() {
         <div style={{ maxWidth: '1040px', margin: '0 auto' }}>
           <Reveal><div style={{ fontSize: '0.6rem', letterSpacing: '0.28em', color: 'var(--rust)', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', marginBottom: '0.7rem' }}>03 / Projects</div></Reveal>
           <Reveal delay={0.08}><h2 style={{ fontSize: 'clamp(2rem,4vw,3rem)', fontFamily: 'var(--font-display)', fontWeight: 700, lineHeight: 1.1, marginBottom: '2.8rem' }}>Key <em style={{ color: 'var(--rust)' }}>Competitions</em></h2></Reveal>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(220px,1fr))', gap: '1.2rem' }}>
+          <div className="proj-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(220px,1fr))', gap: '1.2rem' }}>
             {[
               { badge: 'Competition Entry', title: 'Dong Nai Provincial Administrative Center', loc: 'Dong Nai Province', role: 'Project Coordinator Intern' },
               { badge: '🥉 3rd Prize', title: 'Bien Hoa No.1 Industrial Zone Conversion', loc: 'Bien Hoa City', role: 'Project Coordinator Intern' },
@@ -313,11 +341,11 @@ export default function Portfolio() {
               { type: 'National', venue: "National Conference on Hanoi's Development and Urban History (1954–2024)", title: 'Village Development in the Context of Urbanization: Challenges and Solutions', authors: 'Vu, H. D., Do, T. H. L., & Hoang, T. T. T.' },
             ].map((p, i) => (
               <Reveal key={i} delay={i * 0.1}>
-                <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: '4px', display: 'grid', gridTemplateColumns: '88px 1fr', overflow: 'hidden', boxShadow: '0 2px 10px rgba(26,22,18,0.07)', transition: 'box-shadow 0.3s' }}
+                <div className="paper" style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: '4px', display: 'grid', gridTemplateColumns: '88px 1fr', overflow: 'hidden', boxShadow: '0 2px 10px rgba(26,22,18,0.07)', transition: 'box-shadow 0.3s' }}
                   onMouseEnter={e => e.currentTarget.style.boxShadow = '0 6px 24px rgba(42,107,114,0.12)'}
                   onMouseLeave={e => e.currentTarget.style.boxShadow = '0 2px 10px rgba(26,22,18,0.07)'}
                 >
-                  <div style={{ background: 'var(--teal)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }}>
+                  <div className="paper-badge" style={{ background: 'var(--teal)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }}>
                     <span style={{ fontSize: '0.58rem', letterSpacing: '0.1em', color: '#fff', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', textAlign: 'center', lineHeight: 1.6, writingMode: 'vertical-lr', transform: 'rotate(180deg)' }}>{p.type}</span>
                   </div>
                   <div style={{ padding: '1.2rem 1.5rem' }}>
